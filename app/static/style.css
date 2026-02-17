@@ -1,0 +1,46 @@
+:root {
+  color-scheme: light;
+  font-family: "Pretendard", system-ui, sans-serif;
+}
+body {
+  margin: 0;
+  background: #f5f7fb;
+  color: #172033;
+}
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+.panel {
+  background: white;
+  border-radius: 14px;
+  padding: 18px;
+  margin-top: 14px;
+  box-shadow: 0 4px 20px rgba(38, 55, 77, 0.08);
+}
+input {
+  width: 100%;
+  margin: 8px 0 12px;
+  padding: 10px;
+  border: 1px solid #c8d0e0;
+  border-radius: 8px;
+}
+button {
+  background: #2d62ff;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
