@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>코드베이스 한눈에</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>코드베이스 한눈에</h1>
+    <p>초심자를 위한 1페이지 지도 · 흐름 · 용어집 생성기</p>
+
+    <form action="/analyze" method="post" class="panel">
+      <label for="base_path">분석할 코드베이스 경로</label>
+      <input id="base_path" name="base_path" value="{{ base_path }}" />
+      <button type="submit">분석하기</button>
+    </form>
+
+    {% if summary %}
+    <section class="grid">
+      <article class="panel">
+        <h2>{{ summary.title }}</h2>
+        <ul>
+          {% for item in summary.one_page_map %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </article>
+
+      <article class="panel">
+        <h2>핵심 흐름</h2>
+        <ol>
+          {% for item in summary.flow %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ol>
+      </article>
+
+      <article class="panel">
+        <h2>용어집</h2>
+        <ul>
+          {% for item in summary.glossary %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </article>
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>
